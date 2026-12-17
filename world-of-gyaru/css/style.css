@@ -1,0 +1,349 @@
+@font-face {
+  font-family: marshmallow; /* set name */
+  src: url(marshmallowpopheart.otf); /* url of the font */
+}
+
+@font-face {
+  font-family: heisei; /* set name */
+  src: url(HeiseijyojiFont_15.otf); /* url of the font */
+}
+
+html {
+    cursor: url("../images/cursor.png"), default;
+    background-color: #ffc2de;
+    overscroll-behavior: none;
+}
+
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("../images/glitter_pink.jpg") center / cover no-repeat;
+    pointer-events: none;
+}
+
+/* text treatment */
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    /*min-height: 100dvh;*/
+    padding-top: 18px;
+}
+
+.title {
+    font-family: marshmallow;
+    font-size: 72px;
+    color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 20px #e60073, 0 0 30px #e60073, 0 0 40px #e60073;
+    padding-bottom: 18px;
+    animation: gradientPulse 2s ease-in-out infinite;
+}
+
+@keyframes gradientPulse {
+    0% { text-shadow: 0 0 10px #fff, 0 0 20px #e60073, 0 0 30px #e60073, 0 0 40px #e60073;}
+    50% { text-shadow: 0 0 10px #fff, 0 0 20px gold, 0 0 30px gold, 0 0 40px gold;}
+    100% { text-shadow: 0 0 10px #fff, 0 0 20px #e60073, 0 0 30px #e60073, 0 0 40px #e60073;}
+}
+
+.subtitle {
+    font-family: heisei;
+    font-size: 36px;
+    color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 20px #e60073, 0 0 30px #e60073, 0 0 40px #e60073;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.heading {
+    font-family: marshmallow;
+    font-size: 36px;
+    color: #e60073;
+    text-align: center;
+    padding: 9px;
+}
+
+.text {
+    font-family: heisei;
+    font-size: 18px;
+    color: #000;
+    text-align: left;
+    padding: 9px;
+}
+
+.footer {
+    font-family: marshmallow;
+    font-size: 36px;
+    color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 20px #e60073, 0 0 30px #e60073, 0 0 40px #e60073;
+    padding-bottom: 18px;
+}
+
+.container-desc {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-wrap: anywhere;
+
+    border: 9px solid #e60073;
+    border-style: outset;
+    border-radius: 18px;
+
+    background-color: rgba(255, 255, 255, 1);
+
+    margin: 18px;
+}
+
+.container-desc ul {
+    list-style-type: none;
+    margin: 0;
+    padding-left: 18px;
+    padding-top: 6px;
+    color: #d9a6ff;
+}
+
+/* link styles */
+
+/* unvisited link */
+a:link {
+  color: #e60073;
+}
+
+/* visited link */
+a:visited {
+  color: #b34dff;
+}
+
+/* mouse over link */
+a:hover {
+  color: gold;
+}
+
+/* selected link */
+a:active {
+  color: gold;
+}
+
+/* for mosaic layout */
+
+.mosaic {
+    display: grid;
+    --unit: 180px;
+    grid-template-columns: repeat(auto-fill, minmax(var(--unit), 1fr));
+    grid-auto-rows: var(--unit);
+    grid-auto-flow: dense;
+    gap: 10px;
+    padding: 24px 0;
+}
+
+.item {
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+}
+
+.item img {
+    box-sizing: border-box;
+    display: block; 
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: var(--pad, 6%);
+    /*filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 4px #e60073) drop-shadow(0 0 4px #e60073);*/
+    transition: filter .5s ease, transform .5s ease;
+}
+
+.item.big  { grid-column: span 2; grid-row: span 2; }
+.item.tall { grid-row: span 2; }
+.item.wide { grid-column: span 2; }
+
+.item img:hover {
+    filter: drop-shadow(0 0 2px gold) drop-shadow(0 0 4px gold) drop-shadow(0 0 4px gold);
+}
+
+.item.has-popup img:hover {
+    filter: drop-shadow(0 0 2px #d9a6ff) drop-shadow(0 0 4px #b34dff) drop-shadow(0 0 4px #b34dff);
+    transform: scale(1.08);
+}
+
+.item.has-popup:hover {
+    z-index: 10;    /* keeps the enlarged image above its neighbors */
+}
+
+.item.popup-open img,
+.item.popup-open img:hover {
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 4px #e60073) drop-shadow(0 0 4px #e60073);
+    transform: none;
+    animation: none;
+}
+
+/* hover effects (non-popup items) */
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-8deg); }
+    75%      { transform: rotate(8deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10%); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1); }
+    100% { transform: scale(0.95); }
+}
+
+.item.fx-wiggle img:hover { animation: wiggle .5s ease-in-out infinite; }
+.item.fx-bounce img:hover { animation: bounce .6s ease-in-out infinite; }
+.item.fx-pulse  img:hover { animation: pulse 1s ease-in-out infinite; }
+
+/* sparkles (overlay, combine with any fx- class) */
+
+.sparkle-1 { --star-a: url("../images/sparkles1.png"); --star-b: url("../images/sparkles3.png"); }
+.sparkle-2 { --star-a: url("../images/sparkles4.png"); --star-b: url("../images/sparkles2.png"); }
+
+.sparkle-1::before, .sparkle-1::after,
+.sparkle-2::before, .sparkle-2::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 4px white) drop-shadow(0 0 6px gold);   /* optional, delete if the PNG has its own glow */
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.sparkle-1:has(img:hover)::before, .sparkle-1:has(img:hover)::after,
+.sparkle-2:has(img:hover)::before, .sparkle-2:has(img:hover)::after {
+    opacity: 1;
+}
+
+/* star A: upper right, bigger */
+.sparkle-1::before, .sparkle-2::before {
+    top: 4%;
+    right: 8%;
+    width: 72px;
+    height: 72px;
+    background-image: var(--star-a);
+}
+
+/* star B: lower left, smaller */
+.sparkle-1::after, .sparkle-2::after {
+    bottom: 10%;
+    left: 6%;
+    width: 48px;
+    height: 48px;
+    background-image: var(--star-b);
+}
+
+@keyframes star-pulse {
+    0%, 100% { transform: scale(.75) rotate(0deg); }
+    25%      { transform: scale(.95) rotate(-10deg); }
+    50%      { transform: scale(1.15) rotate(0deg); }
+    75%      { transform: scale(.95) rotate(10deg); }
+}
+
+@keyframes star-pulse-reverse {
+    0%, 100% { transform: scale(.75) rotate(0deg); }
+    25%      { transform: scale(.95) rotate(10deg); }
+    50%      { transform: scale(1.15) rotate(0deg); }
+    75%      { transform: scale(.95) rotate(-10deg); }
+}
+
+.sparkle-1:has(img:hover)::before, .sparkle-2:has(img:hover)::before {
+    animation: star-pulse 1.4s ease-in-out infinite;
+}
+
+.sparkle-1:has(img:hover)::after, .sparkle-2:has(img:hover)::after {
+    animation: star-pulse-reverse 1.1s ease-in-out .3s infinite;
+}
+
+/* popup */
+
+.item.popup-open {
+    z-index: 20;             /* lifts the clicked item above its neighbors */
+}
+
+.item.has-popup:focus-visible {
+    outline: 3px solid gold;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.popup {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(calc(100% * var(--popup-scale, 1)), 240px); /* tile-sized, with a floor */
+    aspect-ratio: 4 / 3; /* default until the script sets the real one */
+    translate: calc(-50% + var(--nudge-x, 0px)) -50%;
+    z-index: 20;
+    aspect-ratio: 4 / 3;
+    background-size: contain;      /* shows the whole image, never crops it */
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+}
+
+.popup.open {
+    opacity: 1;
+    visibility: visible;
+    animation: popup-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes popup-pulse {
+    0%, 100% { scale: .96; }
+    50%      { scale: 1; }
+}
+
+.popup-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: center;
+    text-align: center;
+    padding: 10% 8%;
+    overflow-y: auto;
+}
+
+.popup-title {
+    font-family: marshmallow;
+    font-size: 24px;
+    margin: 0 0 8px;
+    color: #e60073;
+    text-align: center;
+}
+
+.popup-body {
+    font-family: heisei;
+    font-size: 18px;
+    margin: 0;
+    color: #000;
+}
+
+.popup-text a:link,
+.popup-text a:visited {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: heisei;
+    font-size: 16px;
+    color: #e60073;
+    text-decoration: underline;
+}
+
+.popup-text a:hover {
+    color: gold;
+}
